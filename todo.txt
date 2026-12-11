@@ -1,0 +1,59 @@
+pyDrawGlycan maintainer checklist
+===============================
+
+PyPI release
+
+[ ] Confirm that the pyDrawGlycan project name is available on PyPI, or that
+    the publishing account has permission to upload to the existing project.
+    Confirm the intended version in pyproject.toml (currently 0.1.0).
+[ ] Create/sign in to a PyPI account, verify its email, and complete its
+    required account security setup. For manual upload, create a PyPI API
+    token and keep it outside the repository. Enter it only when Twine asks.
+[ ] Review author, MIT license, repository links, and supported Python versions
+    in pyproject.toml. Confirm installation on the Python/OS combinations to
+    be advertised, including availability of PySide6 wheels.
+[ ] Commit all intended release changes and record the release commit.
+    Build from a clean checkout of that commit so old archives, removed tests,
+    and stale build metadata cannot enter the release.
+[ ] In a virtual environment using that checkout, run:
+        python -m pip install --upgrade pip
+        python -m pip install ".[release]"
+        python -m build
+        python -m twine check --strict dist/*
+    Inspect the wheel and source archive: include package modules, README,
+    requirements, and LICENSE; exclude environments, caches, and removed tests.
+[ ] Install the wheel into a separate clean virtual environment without
+    GlycoStudio. From outside the source folder, confirm imports, CLI rendering,
+    desktop preview/export, and Excel reading. Confirm SVG, PNG, and PDF output.
+    This is a manual release check; no test suite or CI workflow is required.
+[ ] Optional: rehearse publishing on TestPyPI using its separate account/token:
+        python -m twine upload --repository testpypi dist/*
+    See the official guide below for installation from TestPyPI.
+[ ] Upload only the approved version's wheel and source archive to PyPI:
+        python -m twine upload dist/*
+    Use a folder containing only those two release artifacts. Do not commit
+    credentials. Once published, use a new version for subsequent corrections.
+[ ] From a fresh environment, install the published release:
+        python -m pip install pyDrawGlycan==0.1.0
+    Replace 0.1.0 if the release version changes. Check imports and commands,
+    and review the rendered project description and links on PyPI.
+[ ] Tag the actual release commit as v0.1.0 (or the chosen version), push the
+    tag, and create matching GitHub release notes describing user-visible changes.
+[ ] After confirming publication, change the README's primary installation
+    command to "python -m pip install pyDrawGlycan". Keep source installation
+    available as an alternative. Add the verified PyPI project link.
+
+Other follow-up work
+
+[ ] Add a small representative rendered figure to the README if useful.
+[ ] Add citation information when the publication details are available.
+[ ] When GlycoStudio is ready, declare pyDrawGlycan in its requirements.txt,
+    replace bundled drawing imports with imports from pydrawglycan, and remove
+    its duplicate drawing implementation. Keep pyDrawGlycan independent.
+[ ] For future releases, update the version, rebuild from a clean checkout,
+    review dependency compatibility, and repeat the release checks above.
+
+Official publishing reference:
+https://packaging.python.org/en/latest/tutorials/packaging-projects/
+
+This file contains maintainer tasks, not installation instructions for users.

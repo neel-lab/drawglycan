@@ -7,7 +7,7 @@ For development, create a virtual environment and install from the checkout:
 
 ```text
 python -m venv .venv
-python -m pip install -e ".[release]"
+python -m pip install -e .
 ```
 
 Activate `.venv` before running the installation command. Keep changes focused

@@ -1,11 +1,8 @@
 # pyDrawGlycan
 
-pyDrawGlycan creates publication-quality SNFG drawings from glycan and
-glycopeptide IUPAC-condensed input. Use this guide for the drawing GUI,
-command-line drawing, extended notation, and Python APIs. The parser stores
-free glycans and glycopeptides in a common glycoconjugate representation.
-[Extended notation](#extended-iupac-condensed-notation) associates fragmentation
-annotations with the bonds or residues shown in a drawing.
+pyDrawGlycan draws glycans and glycopeptides using SNFG notation from
+IUPAC-condensed sequences. Create SVG, PNG, and PDF figures with the desktop
+application, command line, or Python API, including fragmentation annotations.
 
 - [GUI workflow](#gui-workflow)
 - [Command-line usage](#command-line-usage)
@@ -14,14 +11,16 @@ annotations with the bonds or residues shown in a drawing.
 
 ## Installation
 
-Requires Python 3.10 or later. From this source checkout:
+Requires Python 3.10 or later. Download this repository using **Code ? Download
+ZIP** and extract it, or clone it with Git. Open a terminal in the extracted
+project folder and install:
 
 ```text
 python -m pip install .
 ```
 
-The single `requirements.txt` lists Matplotlib, NumPy, pandas, PySide6, and
-openpyxl. A normal installation includes desktop GUI and Excel support.
+Installation automatically includes Matplotlib, NumPy, pandas, PySide6, and
+openpyxl for drawing, desktop GUI, and Excel support.
 
 ## GUI workflow
 
@@ -75,7 +74,7 @@ python -m pydrawglycan glycan --help
 python -m pydrawglycan glycopeptide --help
 ```
 
-After an editable installation, `pydrawglycan-draw ...` is equivalent to
+After installation, `pydrawglycan-draw ...` is equivalent to
 `python -m pydrawglycan ...`.
 
 Use `--background transparent`, `--background light`, or `--background dark`.
@@ -84,8 +83,7 @@ uses white behind it. Light uses a white background. Dark uses black with white
 outlines, bonds, ordinary labels, and peptide text. Symbol fills and center-text
 colors stay unchanged. Black labels outside symbols become white, while non-black
 custom substituent colors remain unchanged. The selected mode applies to PNG,
-SVG, and PDF exports. The former `--opaque` flag has been removed; use
-`--background light` instead.
+SVG, and PDF exports.
 
 ## Extended IUPAC-condensed notation
 
@@ -159,24 +157,6 @@ Reducing-end forms remain distinct by default. Pass
 open-ring, and alditol suffix variants. Values that cannot be parsed safely
 are retained and deduplicated only when their stripped text is identical.
 
-## Building a release
-
-```text
-python -m pip install ".[release]"
-python -m build
-python -m twine check dist/*
-```
-
-Before publishing, confirm the version in `pyproject.toml` and verify ownership
-of the PyPI name before uploading a release:
-
-```text
-python -m twine upload dist/*
-```
-
-Drawing and fragmentation-payload path resolution are self-contained. No
-external application is required to render structures or fragment overlays.
-
 ## Author and license
 
 Developed by Sriram Neelamegham. Distributed under the [MIT license](LICENSE).
@@ -185,9 +165,7 @@ Developed by Sriram Neelamegham. Distributed under the [MIT license](LICENSE).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup.
 
-## Integration in other applications
+## Help and feedback
 
-Other applications can declare `pyDrawGlycan` as a dependency and import
-`pydrawglycan`. This package does not depend on its consuming applications.
-Use `pydrawglycan-draw` or `python -m pydrawglycan` for the CLI and
-`pydrawglycan-gui` for the desktop GUI.
+[Report an issue](https://github.com/neel-lab/pydrawglycan/issues) with your input
+sequence, expected result, Python version, and operating system.
