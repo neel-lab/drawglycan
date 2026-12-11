@@ -168,11 +168,9 @@ python -m twine check dist/*
 ```
 
 Before publishing, confirm the version in `pyproject.toml` and verify ownership
-of the PyPI name. Test the distributions on TestPyPI
-before uploading a release to PyPI:
+of the PyPI name before uploading a release:
 
 ```text
-python -m twine upload --repository testpypi dist/*
 python -m twine upload dist/*
 ```
 
@@ -185,9 +183,7 @@ Developed by Sriram Neelamegham. Distributed under the [MIT license](LICENSE).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and validation.
-GitHub Actions builds and checks distributions and exercises the installed
-drawing commands on Linux and Windows.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup.
 
 ## Integration in other applications
 
