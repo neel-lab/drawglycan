@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyDrawGlycan"
+name = "drawglycan"
 version = "0.1.0"
 description = "SNFG glycan and glycopeptide drawings from IUPAC-condensed notation"
 readme = "README.md"
@@ -22,17 +22,17 @@ classifiers = [
 release = ["build", "twine"]
 
 [project.urls]
-Repository = "https://github.com/neel-lab/pydrawglycan"
-Issues = "https://github.com/neel-lab/pydrawglycan/issues"
+Repository = "https://github.com/neel-lab/drawglycan"
+Issues = "https://github.com/neel-lab/drawglycan/issues"
 
 [project.scripts]
-pydrawglycan-draw = "pydrawglycan.cli:main"
+drawglycan-draw = "drawglycan.cli:main"
 
 [project.gui-scripts]
-pydrawglycan-gui = "pydrawglycan.gui:main"
+drawglycan-gui = "drawglycan.gui:main"
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.packages.find]
-include = ["pydrawglycan*"]
+include = ["drawglycan*"]

@@ -1,6 +1,6 @@
-# pyDrawGlycan
+# DrawGlycan
 
-pyDrawGlycan draws glycans and glycopeptides using SNFG notation from
+DrawGlycan draws glycans and glycopeptides using SNFG notation from
 IUPAC-condensed sequences. Create SVG, PNG, and PDF figures with the desktop
 application, command line, or Python API, including fragmentation annotations.
 
@@ -24,10 +24,10 @@ openpyxl for drawing, desktop GUI, and Excel support.
 
 ## GUI workflow
 
-Launch pyDrawGlycan with:
+Launch DrawGlycan with:
 
 ```text
-pydrawglycan-gui
+drawglycan-gui
 ```
 
 Then:
@@ -58,9 +58,9 @@ PEPTS[Gal(b1-3)GalNAc]IDEK
 Draw a glycan or glycopeptide directly from the terminal:
 
 ```text
-python -m pydrawglycan "Gal(b1-4)GlcNAc" --output glycan.svg
-python -m pydrawglycan "PEPTS[Gal(b1-3)GalNAc]IDEK" --output glycopeptide.png --dpi 600
-python -m pydrawglycan "Gal(b1-4)GlcNAc" --background dark --output glycan.png
+python -m drawglycan "Gal(b1-4)GlcNAc" --output glycan.svg
+python -m drawglycan "PEPTS[Gal(b1-3)GalNAc]IDEK" --output glycopeptide.png --dpi 600
+python -m drawglycan "Gal(b1-4)GlcNAc" --background dark --output glycan.png
 ```
 
 The drawing command automatically distinguishes glycans from glycopeptides and
@@ -68,14 +68,14 @@ supports SVG, PNG, and PDF output. Specify the analyte only when automatic
 detection needs to be overridden:
 
 ```text
-python -m pydrawglycan glycan "Gal(b1-4)GlcNAc"
-python -m pydrawglycan glycopeptide "PEPTS[Gal(b1-3)GalNAc]IDEK"
-python -m pydrawglycan glycan --help
-python -m pydrawglycan glycopeptide --help
+python -m drawglycan glycan "Gal(b1-4)GlcNAc"
+python -m drawglycan glycopeptide "PEPTS[Gal(b1-3)GalNAc]IDEK"
+python -m drawglycan glycan --help
+python -m drawglycan glycopeptide --help
 ```
 
-After installation, `pydrawglycan-draw ...` is equivalent to
-`python -m pydrawglycan ...`.
+After installation, `drawglycan-draw ...` is equivalent to
+`python -m drawglycan ...`.
 
 Use `--background transparent`, `--background light`, or `--background dark`.
 Transparent is the default and exports without a background; the desktop preview
@@ -87,12 +87,12 @@ SVG, and PDF exports.
 
 ## Extended IUPAC-condensed notation
 
-pyDrawGlycan extends IUPAC-condensed notation with optional flags for graphical
+DrawGlycan extends IUPAC-condensed notation with optional flags for graphical
 layout, annotations, fragmentation, and non-carbohydrate attachments. Flags
 are written inside a residue's linkage parentheses and may include quoted text.
 Several compatible flags can be combined on the same residue.
 
-| Feature family | Syntax | Representative example | Effect in pyDrawGlycan |
+| Feature family | Syntax | Representative example | Effect in DrawGlycan |
 | --- | --- | --- | --- |
 | Substituents and custom text | `-U"text"`, `-D"text"`, `-C"text"`, `-CI"text"` | `Neu5Ac(a6-U"9Ac")` | Places text above, below, or within a symbol; `-CI` uses italic text. |
 | Branching and placement | `[...]`, `-PL`, `-PR`, `-P`, `-PN` | `Man(a3)[Man(a6)]Man(b4)GlcNAc` | Defines branches or controls perpendicular residue placement. |
@@ -109,8 +109,8 @@ Several compatible flags can be combined on the same residue.
 ### Drawing and parsing
 
 ```python
-from pydrawglycan.draw_param import DrawOptions
-from pydrawglycan.draw_glycan import draw_glycan
+from drawglycan.draw_param import DrawOptions
+from drawglycan.draw_glycan import draw_glycan
 
 options = DrawOptions()
 options.glycan_layout.orientation = "left"
@@ -130,9 +130,9 @@ before rendering to apply the same presets from Python. When saving, use
 Leaving `background_mode` as `None` preserves the existing individual color
 settings, including `options.figure.background`.
 
-Import `draw_glycopeptide` from `pydrawglycan.draw_glycopeptide`.
+Import `draw_glycopeptide` from `drawglycan.draw_glycopeptide`.
 The parsing functions `parse_glycan` and `parse_glycopeptide` live in
-`pydrawglycan.parse_IUPAC`.
+`drawglycan.parse_IUPAC`.
 
 ### Glycan deduplication
 
@@ -141,7 +141,7 @@ without depending on the textual order of their branches. The first
 representation of each unique tree is returned in input order:
 
 ```python
-from pydrawglycan import deduplicate_glycans
+from drawglycan import deduplicate_glycans
 
 long_list = [
     "Gal(b1-3)[GlcNAc(b1-6)]GlcNAc",
@@ -167,5 +167,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup.
 
 ## Help and feedback
 
-[Report an issue](https://github.com/neel-lab/pydrawglycan/issues) with your input
+[Report an issue](https://github.com/neel-lab/drawglycan/issues) with your input
 sequence, expected result, Python version, and operating system.

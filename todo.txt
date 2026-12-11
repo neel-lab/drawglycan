@@ -1,9 +1,9 @@
-pyDrawGlycan maintainer checklist
+DrawGlycan maintainer checklist
 ===============================
 
 PyPI release
 
-[ ] Confirm that the pyDrawGlycan project name is available on PyPI, or that
+[ ] Confirm that the DrawGlycan project name is available on PyPI, or that
     the publishing account has permission to upload to the existing project.
     Confirm the intended version in pyproject.toml (currently 0.1.0).
 [ ] Create/sign in to a PyPI account, verify its email, and complete its
@@ -34,22 +34,22 @@ PyPI release
     Use a folder containing only those two release artifacts. Do not commit
     credentials. Once published, use a new version for subsequent corrections.
 [ ] From a fresh environment, install the published release:
-        python -m pip install pyDrawGlycan==0.1.0
+        python -m pip install DrawGlycan==0.1.0
     Replace 0.1.0 if the release version changes. Check imports and commands,
     and review the rendered project description and links on PyPI.
 [ ] Tag the actual release commit as v0.1.0 (or the chosen version), push the
     tag, and create matching GitHub release notes describing user-visible changes.
 [ ] After confirming publication, change the README's primary installation
-    command to "python -m pip install pyDrawGlycan". Keep source installation
+    command to "python -m pip install DrawGlycan". Keep source installation
     available as an alternative. Add the verified PyPI project link.
 
 Other follow-up work
 
 [ ] Add a small representative rendered figure to the README if useful.
 [ ] Add citation information when the publication details are available.
-[ ] When GlycoStudio is ready, declare pyDrawGlycan in its requirements.txt,
-    replace bundled drawing imports with imports from pydrawglycan, and remove
-    its duplicate drawing implementation. Keep pyDrawGlycan independent.
+[ ] When GlycoStudio is ready, declare DrawGlycan in its requirements.txt,
+    replace bundled drawing imports with imports from drawglycan, and remove
+    its duplicate drawing implementation. Keep DrawGlycan independent.
 [ ] For future releases, update the version, rebuild from a clean checkout,
     review dependency compatibility, and repeat the release checks above.
 
