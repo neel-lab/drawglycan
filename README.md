@@ -10,6 +10,13 @@ application, command line, or Python API, including fragmentation annotations.
 - [Python API](#python-api)
 
 ## Installation
+Install DrawGlycan with:
+
+```text
+python -m pip install drawglycan
+```
+
+### Install from source
 
 Requires Python 3.10 or later. Download this repository using **Code ? Download
 ZIP** and extract it, or clone it with Git. Open a terminal in the extracted
