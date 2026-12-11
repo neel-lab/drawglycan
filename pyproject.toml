@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyDrawGlycan"
+version = "0.1.0"
+description = "SNFG glycan and glycopeptide drawings from IUPAC-condensed notation"
+readme = "README.md"
+authors = [{name = "Sriram Neelamegham"}]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+keywords = ["glycan", "glycopeptide", "SNFG", "glycomics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+[project.optional-dependencies]
+release = ["build", "twine"]
+
+[project.urls]
+Repository = "https://github.com/neel-lab/pydrawglycan"
+Issues = "https://github.com/neel-lab/pydrawglycan/issues"
+
+[project.scripts]
+pydrawglycan-draw = "pydrawglycan.cli:main"
+
+[project.gui-scripts]
+pydrawglycan-gui = "pydrawglycan.gui:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["pydrawglycan*"]
