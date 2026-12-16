@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pyDrawGlycan | Virtual Glycome</title>
+  <meta name="description" content="Create publication-ready SNFG drawings from IUPAC-condensed glycan and glycopeptide structures.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='pyDrawGlycanlogo.svg') }}" alt="pyDrawGlycan">
+      </a>
+      <div>
+        <h1>Draw glycans and glycopeptides</h1>
+        <p class="header-description">Convert an IUPAC-condensed structure into a publication-ready Symbol Nomenclature for Glycans (SNFG) figure.</p>
+        <p>
+          Source code: <a href="https://github.com/neel-lab/drawglycan">DrawGlycan on GitHub</a>.
+          Contact: <a href="mailto:neel@buffalo.edu">neel@buffalo.edu</a>.
+        </p>
+      </div>
+      <div class="header-guide">
+        <nav aria-label="Primary navigation">
+          <a href="{{ url_for('examples') }}">Examples</a>
+          <a href="https://virtualglycome.org/">Virtual Glycome</a>
+        </nav>
+        <ol class="quick-steps" aria-label="Brief instructions">
+          <li>Paste an IUPAC-condensed structure.</li>
+          <li>Adjust optional drawing settings.</li>
+          <li>Select <strong>Make Drawing!</strong>.</li>
+          <li>Download SVG, PNG, or PDF.</li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <main id="drawing-app" class="page-shell" data-render-url="{{ url_for('render_api') }}">
+
+    <form id="drawing-form" class="workspace">
+      <section class="control-panel form-section structure-panel">
+        <label for="structure">IUPAC-condensed input</label>
+        <textarea id="structure" name="structure" rows="3" maxlength="10000" required>Man(a1-3)[Man(a1-6)]Man(b1-4)GlcNAc(b1-4)GlcNAc</textarea>
+        <div class="structure-actions">
+          <button type="button" class="secondary-button" data-example="glycan">Glycan example</button>
+          <button type="button" class="secondary-button" data-example="glycopeptide">Glycopeptide example</button>
+          <a class="secondary-button" href="{{ url_for('examples') }}">Other examples</a>
+          <button id="draw-button" class="primary-button" type="submit">Make Drawing!</button>
+        </div>
+      </section>
+
+      <section class="preview-panel" aria-label="Drawing result">
+        <div id="preview-frame" class="preview-frame">
+          <img id="drawing-preview" alt="Generated SNFG drawing" hidden>
+          <p id="preview-placeholder">Select <strong>Make Drawing!</strong> to render the current structure.</p>
+        </div>
+        <div class="download-row" aria-label="Download figure">
+          <button type="button" class="secondary-button download-button" data-format="svg" disabled>Download SVG</button>
+          <button type="button" class="secondary-button download-button" data-format="png" disabled>Download PNG</button>
+          <button type="button" class="secondary-button download-button" data-format="pdf" disabled>Download PDF</button>
+        </div>
+        <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="control-panel" aria-label="Figure options">
+        <section class="form-section options-grid">
+          <h2>Drawing Options</h2>
+          <label for="analyte">Structure type</label>
+          <select id="analyte" name="analyte">
+            <option value="auto" selected>Auto detect</option>
+            <option value="glycan">Glycan</option>
+            <option value="glycopeptide">Glycopeptide</option>
+          </select>
+
+          <label for="orientation">Glycan orientation</label>
+          <select id="orientation" name="orientation">
+            <option value="left">Reducing end at right</option>
+            <option value="up">Reducing end at bottom</option>
+          </select>
+
+          <label for="linkage_labels">Linkage labels</label>
+          <select id="linkage_labels" name="linkage_labels">
+            <option value="known">Known linkages</option>
+            <option value="all">All linkages</option>
+            <option value="none">No linkage labels</option>
+          </select>
+
+          <label for="symbol_size">Symbol size</label>
+          <input id="symbol_size" name="symbol_size" type="number" min="0.35" max="1.20" step="0.05" value="0.65">
+
+          <label for="title">Figure title</label>
+          <input id="title" name="title" type="text" maxlength="200" placeholder="Optional">
+        </section>
+
+        <section class="form-section options-grid">
+          <h2>Export Options</h2>
+          <label for="width">Width (inches)</label>
+          <input id="width" name="width" type="number" min="2" max="20" step="0.5" value="6">
+
+          <label for="height">Height (inches)</label>
+          <input id="height" name="height" type="number" min="2" max="20" step="0.5" value="6">
+
+          <label for="background">Background</label>
+          <select id="background" name="background">
+            <option value="transparent">Transparent</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+
+          <label for="dpi">PNG resolution (DPI)</label>
+          <input id="dpi" name="dpi" type="number" min="72" max="1200" step="1" value="300">
+        </section>
+      </aside>
+    </form>
+
+
+  </main>
+
+  <footer>
+    <p>pyDrawGlycan · <a href="https://virtualglycome.org/">The Virtual Glycome</a></p>
+  </footer>
+</body>
+</html>

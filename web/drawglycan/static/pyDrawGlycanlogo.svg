@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 320 190" role="img" aria-labelledby="title desc">
+  <title id="title">pyDrawGlycan logo</title>
+  <desc id="desc">A pi symbol inside a partially drawn hexagon with a pencil completing the structure.</desc>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 45H31L2 101l29 63h117l29-60-11-21" stroke-width="3"/>
+    <circle cx="149" cy="55" r="20" stroke-width="4"/>
+  </g>
+  <path fill="#000" d="M65 84c-5 0-9 2-12 6-3 3-5 7-6 11h6c2-5 5-7 10-7h15l-8 30c-2 8-6 12-11 12-3 0-5-1-7-3-1 8 3 13 11 13 10 0 17-8 21-23l8-29h16l-7 29c-4 15 2 23 13 23 9 0 16-7 18-17h-6c-2 5-5 8-9 8-4 0-5-4-3-11l8-32h14l3-10H65z"/>
+  <g transform="translate(177 132) rotate(-45)" fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0l36-15v30L0 0z"/>
+    <path d="M0 0l13-5v10L0 0z" fill="#000"/>
+    <path d="M36-15h78v30H36z"/>
+    <path d="M49-15v30M101-15v30" stroke-width="3"/>
+    <path d="M114-18h25c8 0 14 6 14 14v8c0 8-6 14-14 14h-25z"/>
+    <path d="M153-18h13c11 0 20 9 20 20v0c0 9-7 16-16 16h-17z"/>
+  </g>
+</svg>
